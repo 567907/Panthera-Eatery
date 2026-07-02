@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panthera Eatery Shawarma & Confectionery, BUK Old Campus</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap');
+
+  :root{
+    --charcoal: #1E1811;
+    --charcoal-soft: #2B2219;
+    --amber: #E8A23D;
+    --chili: #C6491F;
+    --cream: #F5EAD8;
+    --cream-dim: #EADFC7;
+    --herb: #4A6741;
+    --line: rgba(245,234,216,0.14);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: 'Archivo', sans-serif;
+    overflow-x:hidden;
+  }
+  img{ max-width:100%; display:block; }
+
+  h1,h2,h3, .display{
+    font-family: 'Archivo Black', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
+  }
+  .accent-serif{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width: 1180px; margin:0 auto; padding: 0 28px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky; top:0; z-index:50;
+    background: rgba(30,24,17,0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .logo{
+    color: var(--cream);
+    font-family:'Archivo Black', sans-serif;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .dot{ width:9px; height:9px; border-radius:50%; background: var(--amber); }
+  .navlinks{ display:flex; gap:32px; }
+  .navlinks a{
+    color: var(--cream-dim);
+    font-size: 0.85rem; font-weight:600;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    transition: color .2s;
+  }
+  .navlinks a:hover{ color: var(--amber); }
+  .navlinks a:focus-visible, .btn:focus-visible{ outline: 2px solid var(--amber); outline-offset:3px; }
+  .nav-call{
+    background: var(--chili); color: var(--cream);
+    padding: 10px 20px; border-radius: 3px;
+    font-size:0.82rem; font-weight:700; letter-spacing:0.03em;
+  }
+  @media (max-width: 780px){ .navlinks{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 88px 0 0;
+    overflow:hidden;
+  }
+  .hero-grain{
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle at 15% 20%, rgba(232,162,61,0.10), transparent 45%),
+                       radial-gradient(circle at 85% 75%, rgba(198,73,31,0.14), transparent 50%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    display:grid; grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    color: var(--amber); font-size:0.78rem; font-weight:700;
+    letter-spacing:0.14em; text-transform:uppercase;
+    margin-bottom: 22px;
+  }
+  .eyebrow::before{ content:''; width:26px; height:2px; background:var(--amber); }
+  .hero h1{
+    font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+    color: var(--cream);
+  }
+  .hero h1 .accent-serif{ color: var(--amber); display:block; font-size:0.62em; margin-top: 6px;}
+  .hero p.lede{
+    margin-top: 26px; max-width: 46ch;
+    font-size: 1.08rem; color: var(--cream-dim);
+    line-height:1.6;
+  }
+  .hero-ctas{ display:flex; gap:16px; margin-top:36px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding: 15px 26px; border-radius:3px;
+    font-weight:700; font-size:0.88rem; letter-spacing:0.02em;
+    border: 1px solid transparent; cursor:pointer;
+    transition: transform .15s ease, background .2s;
+  }
+  .btn-primary{ background: var(--amber); color: var(--charcoal); }
+  .btn-primary:hover{ transform: translateY(-2px); background:#f0af52; }
+  .btn-ghost{ border-color: var(--line); color:var(--cream); }
+  .btn-ghost:hover{ border-color: var(--amber); color:var(--amber); }
+
+  /* stacked ingredient signature */
+  .stack{
+    position:relative; height: 460px;
+    display:flex; align-items:flex-end; justify-content:center;
+  }
+  .layer{
+    position:absolute; left:50%; transform:translateX(-50%);
+    border-radius: 999px 999px 40% 40% / 999px 999px 18% 18%;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+  }
+  .layer-flatbread{ width:340px; height:340px; bottom:0; background: linear-gradient(160deg,#EFD9A8,#DCB877); }
+  .layer-lettuce{ width:300px; height:210px; bottom: 46px; background: linear-gradient(160deg,#7C9A5C,#4A6741); border-radius: 40% 40% 45% 45% / 60% 60% 30% 30%; }
+  .layer-chicken{ width:270px; height:150px; bottom: 96px; background: linear-gradient(160deg,#D98A3D,#B85F1E); border-radius: 45% 45% 40% 40% / 55% 55% 35% 35%; }
+  .layer-tomato{ width:210px; height:90px; bottom: 168px; background: linear-gradient(160deg,#D9603F,#C6491F); border-radius: 50%; }
+  .layer-sauce{ width:150px; height:46px; bottom: 226px; background: linear-gradient(160deg,#FBF3E1,#EDE0C4); border-radius:50%; }
+  .stack-label{
+    position:absolute; top:0; right:0;
+    writing-mode: vertical-rl;
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    color: var(--amber); font-size:0.95rem; letter-spacing:0.05em;
+    opacity:0.85;
+  }
+  @media (max-width: 900px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .stack{ height:320px; margin-top:20px; }
+  }
+
+  /* ---------- MARQUEE STRIP ---------- */
+  .strip{
+    background: var(--amber); color: var(--charcoal);
+    padding: 13px 0; overflow:hidden; white-space:nowrap;
+    border-top:1px solid var(--charcoal); border-bottom:1px solid var(--charcoal);
+  }
+  .strip-track{
+    display:inline-block; font-family:'Archivo Black'; text-transform:uppercase;
+    font-size:0.82rem; letter-spacing:0.08em;
+    animation: scroll 26s linear infinite;
+  }
+  .strip-track span{ margin: 0 26px; }
+  @keyframes scroll{ from{ transform: translateX(0);} to{ transform: translateX(-50%);} }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding: 96px 0; }
+  .section-head{ max-width: 640px; margin-bottom: 56px; }
+  .section-head .eyebrow{ color: var(--chili); }
+  .section-head .eyebrow::before{ background: var(--chili); }
+  .section-head h2{ font-size: clamp(2rem, 4vw, 3rem); color:var(--charcoal); }
+
+  /* ---------- MENU ---------- */
+  .menu-grid{
+    display:grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1px; background: var(--charcoal);
+    border: 1px solid var(--charcoal);
+  }
+  .menu-item{
+    background: var(--cream); padding: 30px 32px;
+    display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+  }
+  .menu-item h3{
+    font-family:'Fraunces', serif; font-weight:600; font-style:normal;
+    text-transform:none; font-size:1.28rem; color:var(--charcoal);
+    display:flex; align-items:baseline; gap:10px;
+  }
+  .menu-item .tag{
+    font-family:'Archivo'; font-size:0.62rem; font-weight:700;
+    background:var(--herb); color:var(--cream); padding:3px 7px; border-radius:2px;
+    text-transform:uppercase; letter-spacing:0.06em; vertical-align:middle;
+  }
+  .menu-item p{ font-size:0.88rem; color:#5c5346; margin-top:6px; max-width:34ch; }
+  .menu-item .price{
+    font-family:'Archivo Black'; font-size:1.1rem; color:var(--chili); white-space:nowrap;
+  }
+  @media (max-width:700px){ .menu-grid{ grid-template-columns:1fr; } .menu-item{ flex-direction:column; align-items:flex-start;} }
+
+  /* ---------- ABOUT / SPLIT ---------- */
+  .split{
+    display:grid; grid-template-columns: 0.9fr 1.1fr; gap:64px; align-items:center;
+  }
+  .split-visual{
+    aspect-ratio: 4/5; background: var(--charcoal);
+    border-radius: 4px; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .split-visual::before{
+    content:'';
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(135deg, rgba(232,162,61,0.08) 0 2px, transparent 2px 22px);
+  }
+  .split-visual .big-num{
+    font-family:'Archivo Black'; color: var(--amber); font-size: 6rem; opacity:0.9;
+  }
+  .split-visual .num-label{
+    position:absolute; bottom:28px; left:28px; right:28px;
+    color: var(--cream-dim); font-size:0.82rem; line-height:1.5;
+    border-top: 1px solid var(--line); padding-top:14px;
+  }
+  .split-text h2{ font-size: clamp(1.9rem, 3.6vw, 2.6rem); margin-bottom:22px; }
+  .split-text p{ font-size:1.02rem; line-height:1.7; color:#4a4335; max-width:52ch; margin-bottom:16px;}
+  @media (max-width:860px){ .split{ grid-template-columns:1fr; } }
+
+  /* ---------- HOURS/LOCATION BAND ---------- */
+  .band{ background: var(--herb); color: var(--cream); padding: 64px 0; }
+  .band-grid{
+    display:grid; grid-template-columns: repeat(3,1fr); gap:40px;
+  }
+  .band-item .k{
+    font-family:'Archivo Black'; font-size:0.72rem; letter-spacing:0.1em;
+    text-transform:uppercase; color:#cfe0c4; margin-bottom:10px;
+  }
+  .band-item .v{ font-family:'Fraunces'; font-style:italic; font-weight:500; font-size:1.5rem; }
+  @media (max-width:760px){ .band-grid{ grid-template-columns:1fr; gap:28px; } }
+
+  /* ---------- CAREERS ---------- */
+  .careers{ background: var(--charcoal); color:var(--cream); }
+  .careers-card{
+    background: var(--charcoal-soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 44px;
+    display:grid; grid-template-columns: 1fr 1fr; gap:44px;
+  }
+  .careers-card h3{
+    font-size: 1.6rem; color:var(--amber); margin-bottom:14px;
+  }
+  .careers-card .role-desc{ color:var(--cream-dim); line-height:1.7; margin-bottom:22px; font-size:0.98rem; }
+  .req-list{ list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .req-list li{
+    display:flex; gap:12px; align-items:flex-start;
+    font-size:0.94rem; color: var(--cream-dim);
+  }
+  .req-list li::before{
+    content:'✓'; color: var(--amber); font-weight:700; flex-shrink:0;
+    width:20px; height:20px; border:1px solid var(--amber); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:0.7rem;
+  }
+  .careers-meta{ display:flex; flex-direction:column; gap:18px; justify-content:center; }
+  .meta-row{ display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:14px; }
+  .meta-row .l{ font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:#a89a82; }
+  .meta-row .r{ font-family:'Fraunces'; font-style:italic; font-size:1.05rem; }
+  .careers-meta .btn{ margin-top:8px; justify-content:center; }
+  @media (max-width:820px){ .careers-card{ grid-template-columns:1fr; padding:30px; } }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:#150F0A; color:#8a7d68; padding: 48px 0 32px; }
+  .footer-grid{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; }
+  footer .logo{ color:var(--cream); }
+  footer .fine{ font-size:0.8rem; }
+  .footer-links{ display:flex; gap:22px; font-size:0.82rem; }
+  .footer-links a:hover{ color:var(--amber); }
+  .foot-bottom{
+    margin-top:34px; padding-top:22px; border-top:1px solid rgba(245,234,216,0.08);
+    font-size:0.74rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>Panthera Eatery</div>
+    <div class="navlinks">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#visit">Visit</a>
+      <a href="#careers">We're Hiring</a>
+    </div>
+    <a class="nav-call" href="tel:07089400760">Call to Order</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-grain"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">BUK Old Campus, Kano</div>
+      <h1>Shawarma<br>done right<span class="accent-serif">& sweets worth the wait</span></h1>
+      <p class="lede">Hand-rolled shawarma, grilled fresh to order, and confectionery baked daily  the campus spot for a meal that actually hits.</p>
+      <div class="hero-ctas">
+        <a href="tel:07089400760" class="btn btn-primary">Order Now  0708 940 0760</a>
+        <a href="#menu" class="btn btn-ghost">See the Menu</a>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="stack-label">Built fresh, layer by layer</div>
+      <div class="layer layer-flatbread"></div>
+      <div class="layer layer-lettuce"></div>
+      <div class="layer layer-chicken"></div>
+      <div class="layer layer-tomato"></div>
+      <div class="layer layer-sauce"></div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="strip-track">
+    <span>★ FRESH DAILY</span><span>★ GRILLED TO ORDER</span><span>★ BUK OLD CAMPUS</span><span>★ OPEN 4PM–10PM</span>
+    <span>★ FRESH DAILY</span><span>★ GRILLED TO ORDER</span><span>★ BUK OLD CAMPUS</span><span>★ OPEN 4PM–10PM</span>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Menu</div>
+      <h2>What we're serving</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div>
+          <h3>Classic Chicken Shawarma <span class="tag">Best Seller</span></h3>
+          <p>Grilled chicken, fresh veg, house sauce, warm flatbread.</p>
+        </div>
+        <div class="price">₦1,500</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <h3>Beef Shawarma</h3>
+          <p>Seasoned beef strips, crisp cabbage, spiced sauce.</p>
+        </div>
+        <div class="price">₦1,700</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <h3>Loaded Shawarma <span class="tag">Extra</span></h3>
+          <p>Double meat, cheese, and all the fixings.</p>
+        </div>
+        <div class="price">₦2,200</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <h3>Chicken Roll</h3>
+          <p>Lighter bite, same great grilled chicken.</p>
+        </div>
+        <div class="price">₦1,200</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <h3>Fresh Pastries</h3>
+          <p>Meat pie, sausage roll, and daily confectionery.</p>
+        </div>
+        <div class="price">from ₦300</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <h3>Chilled Drinks</h3>
+          <p>Soft drinks, juice, and water — ice cold.</p>
+        </div>
+        <div class="price">from ₦300</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap split">
+    <div class="split-visual">
+      <div class="big-num">01</div>
+      <div class="num-label">Panthera Eatery started with one goal serve shawarma students actually crave, made fresh every single day.</div>
+    </div>
+    <div class="split-text">
+      <h2>Good food, made for the neighborhood</h2>
+      <p>We're a small team based right around BUK Old Campus, serving shawarma, confectionery, and cold drinks to students and locals who want something quick, fresh, and genuinely good.</p>
+      <p>Every wrap is grilled to order — no sitting under a heat lamp, no shortcuts. Just hot, fresh food, served fast.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="visit">
+  <div class="wrap band-grid">
+    <div class="band-item">
+      <div class="k">Location</div>
+      <div class="v">BUK Old Campus,<br>Kano</div>
+    </div>
+    <div class="band-item">
+      <div class="k">Hours</div>
+      <div class="v">4:00 PM – 10:00 PM<br>Daily</div>
+    </div>
+    <div class="band-item">
+      <div class="k">Order</div>
+      <div class="v"><a href="tel:07089400760">0708 940 0760</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="careers" id="careers">
+  <div class="wrap">
+    <div class="section-head" style="color:var(--cream)">
+      <div class="eyebrow" style="color:var(--amber)">Join the Team</div>
+      <h2 style="color:var(--cream)">We're hiring</h2>
+    </div>
+    <div class="careers-card">
+      <div>
+        <h3>Chef / Kitchen Worker</h3>
+        <p class="role-desc">We're looking for a passionate, hardworking, and reliable person to join our kitchen team and help serve great shawarma and confectionery to our customers. Open to male or female applicants.</p>
+        <ul class="req-list">
+          <li>Experienced in shawarma making & confectionery</li>
+          <li>Neat, hardworking, and customer-friendly</li>
+          <li>Able to work 4:00 PM – 10:00 PM</li>
+          <li>Resides within BUK Old Campus (Student Campus)</li>
+        </ul>
+      </div>
+      <div class="careers-meta">
+        <div class="meta-row"><span class="l">Position</span><span class="r">Chef / Kitchen Worker</span></div>
+        <div class="meta-row"><span class="l">Hours</span><span class="r">4:00 PM – 10:00 PM</span></div>
+        <div class="meta-row"><span class="l">Location</span><span class="r">BUK Old Campus</span></div>
+        <a href="tel:07089400760" class="btn btn-primary">Call to Apply</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo"><span class="dot"></span>Panthera Eatery</div>
+        <p class="fine" style="margin-top:10px;">Shawarma & confectionery, BUK Old Campus, Kano.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#careers">Careers</a>
+        <a href="tel:07089400760">Call</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Panthera Eatery. All rights reserved.</span>
+      <span>Site by TechAbdul</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
